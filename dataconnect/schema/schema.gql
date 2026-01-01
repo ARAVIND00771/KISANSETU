@@ -1,0 +1,54 @@
+type User @table {
+  displayName: String!
+  email: String!
+  role: String!
+  createdAt: Timestamp!
+  phoneNumber: String
+  address: String
+  description: String
+}
+
+type Farm @table {
+  user: User!
+  name: String!
+  address: String!
+  createdAt: Timestamp!
+  description: String
+  contactPerson: String
+}
+
+type WasteListing @table {
+  farm: Farm!
+  wasteType: String!
+  quantity: Float!
+  unit: String!
+  pricePerUnit: Float!
+  availabilityStartDate: Date!
+  availabilityEndDate: Date!
+  createdAt: Timestamp!
+  description: String
+  imageUrl: String
+  status: String
+}
+
+type Inquiry @table {
+  buyer: User!
+  wasteListing: WasteListing!
+  message: String!
+  quantityRequested: Float!
+  createdAt: Timestamp!
+  status: String!
+  offerPricePerUnit: Float
+}
+
+type Transaction @table {
+  wasteListing: WasteListing!
+  farmer: User!
+  buyer: User!
+  transactionDate: Timestamp!
+  agreedQuantity: Float!
+  agreedPricePerUnit: Float!
+  totalAmount: Float!
+  status: String!
+  notes: String
+}

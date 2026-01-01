@@ -1,0 +1,36 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Users collection: allow each authenticated user to read/write only their own doc
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+
+      // Allow create only if the client is authenticated as the same uid
+      // and the uid field in the document matches the path.
+      allow create: if request.auth != null
+                    && request.auth.uid == userId
+                    && request.resource.data.uid == userId
+                    // Basic validation: required keys exist and have expected types
+                    && request.resource.data.keys().hasAll(['uid','displayName','phoneNumber','role'])
+                    && request.resource.data.uid is string
+                    && request.resource.data.displayName is string
+                    && request.resource.data.phoneNumber is string
+                    && request.resource.data.role is string;
+
+      // Allow updates only by the owner, and ensure uid is not changed
+      allow update: if request.auth != null
+                    && request.auth.uid == userId
+                    && request.resource.data.uid == userId;
+
+      // Disallow deletes from client-side (require server-side admin if needed)
+      allow delete: if false;
+    }
+
+    // Default: deny everything else unless explicitly opened later
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

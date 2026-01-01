@@ -1,0 +1,3 @@
+// Generated xcconfig for Debug; this file is consumed by Xcode and must be plain.
+#include "Pods/Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"
+#include "Generated.xcconfig"

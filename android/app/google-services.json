@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "198362030337",
+    "project_id": "kisansetu-32759",
+    "storage_bucket": "kisansetu-32759.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:198362030337:android:46e925ac3766f887553b00",
+        "android_client_info": {
+          "package_name": "com.example.kisansetu"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "198362030337-mladqtru7d7pjlg5foj9hmhf2q331c9v.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.kisansetu",
+            "certificate_hash": "c5cda88e008c32141d7862f17d10600ebca2663b"
+          }
+        },
+        {
+          "client_id": "198362030337-35aac185pdocnsu5ramrgeeo0c0qcg42.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDNoIg3-OO6vK1kfW06NgP9ZuXK9TP0hR4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "198362030337-35aac185pdocnsu5ramrgeeo0c0qcg42.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "198362030337-bknj2mnmf5r05rrpk0vhfr741monqoln.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.kisansetu"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
